@@ -39,7 +39,8 @@ button:hover,.card:hover{box-shadow:0 0 22px #83d8ff66}
 @media(hover:none){.more{opacity:1}}
 .feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:20px 0}
 .feature:hover{transform:none}.feature .art{height:100%;min-height:200px;font-size:7rem}
-dialog{width:min(420px,94vw);border:1px solid var(--ice);border-radius:20px;background:var(--bg);color:var(--ink);text-align:center}
+dialog{width:94vw;max-width:1100px;border:1px solid var(--ice);border-radius:20px;background:var(--bg);color:var(--ink)}
+iframe{display:block;width:100%;height:75vh;border:0;margin-top:10px;background:#fff}
 dialog::backdrop{background:#000a}
 .board{display:grid;gap:6px;margin:12px 0}
 .board button{aspect-ratio:1;font-size:1.5rem;padding:0}
@@ -75,33 +76,29 @@ h2{font-size:1.1rem;margin:18px 0 10px}
 <canvas id="snow" aria-hidden="true"></canvas>
 <nav><b></b><form id="find"><input type="search" id="hs" placeholder="Search games" aria-label="Search games"></form><span id="links"></span></nav>
 <aside aria-label="Categories"></aside><main></main><footer></footer>
+<dialog><button id="close">Close game</button><iframe title="Game" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe></dialog>
+
+<!-- ===== YOUR GAMES =====
+Replace [insert game code] with a game's code, then change its name, icon and category.
+A slot stays hidden until you paste code in it. Copy a whole block to add more.
+Categories: Action, Adventure, Racing, Puzzle, Strategy, Simulation, Multiplayer, Casual -->
+
+<template data-name="Game 1" data-icon="🎮" data-category="Action">
+[insert game code]
+</template>
+
+<template data-name="Game 2" data-icon="🏎️" data-category="Racing">
+[insert game code]
+</template>
+
+<template data-name="Game 3" data-icon="🧩" data-category="Puzzle">
+[insert game code]
+</template>
+
 <script>
 const $=s=>document.querySelector(s);
-// Add your games here: [title, emoji, category, description, popularity 1-100, order added, link]
-// I've populated this with real, free-to-play hits.
-const G=[
-['Counter-Strike 2','🔫','Action','The world\'s most popular competitive shooter.',98,1,'https://store.steampowered.com/app/730/CounterStrike_2/'],
-['Dota 2','⚔️','Strategy','The definitive multiplayer online battle arena.',97,2,'https://store.steampowered.com/app/570/Dota_2/'],
-['Apex Legends','🏃','Action','Fast-paced hero shooter battle royale.',95,3,'https://www.ea.com/games/apex-legends'],
-['League of Legends','🏰','Strategy','The world\'s most played MOBA.',96,4,'https://leagueoflegends.com/en-us/'],
-['Fortnite','🏗️','Action','Build, shoot, and survive the storm.',94,5,'https://www.epicgames.com/fortnite/'],
-['Valorant','🎯','Action','Tactical 5v5 character-based shooter.',93,6,'https://playvalorant.com/'],
-['Warframe','🤖','Action','Cooperative free-to-play space fantasy.',90,7,'https://www.warframe.com/'],
-['Path of Exile','💀','Action','The dark fantasy action RPG.',88,8,'https://pathofexile.com/'],
-['Team Fortress 2','🎩','Action','Class-based team shooter classic.',85,9,'https://teamfortress.com/'],
-['Paladins','🛡️','Action','Hero shooter with magical abilities.',75,10,'https://paladins.com/'],
-['Smite','🌩️','Action','Play as a god in this 3D MOBA.',80,11,'https://smite.game.na.smitegame.net/'],
-['Destiny 2','🚀','Action','Sci-fi MMO shooter with raids.',89,12,'https://www.bungie.net/7/En/Games/Destiny'],
-['Genshin Impact','🌟','Adventure','Open-world action RPG adventure.',92,13,'https://genshin.hoyoverse.com/'],
-['Honkai: Star Rail','🚂','Strategy','Space fantasy turn-based RPG.',87,14,'https://www.hoyolab.com/article/24844615'],
-['Rocket League','🚗','Racing','Soccer with rocket-powered cars.',91,15,'https://www.rocketleague.com/'],
-['Splitgate','🚪','Action','Portal-based arena shooter.',78,16,'https://www.splitgategame.com/'],
-['Brawlhalla','👊','Casual','Free-to-play platform fighter.',82,17,'https://brawlhalla.com/'],
-['War Thunder','✈️','Simulation','Vehicles combat simulator WW1-Present.',83,18,'https://warthunder.com/'],
-['World of Tanks','🛡️','Strategy','Tank combat simulation.',84,19,'https://worldoftanks.com/'],
-['Albion Online','🧙','MMO','Sandpunk open-world MMORPG.',76,20,'https://albiononline.com/']
-];
-
+// Games come from the <template> slots above
+const G=[...document.querySelectorAll('template[data-name]')].filter(t=>t.innerHTML.trim()!=='[insert game code]').map((t,i)=>[t.dataset.name,t.dataset.icon,t.dataset.category,t.dataset.name,50,i+1,t.innerHTML]);
 const CATS=[['⚔️','Action'],['🏔️','Adventure'],['🏎️','Racing'],['🧩','Puzzle'],['♟️','Strategy'],['🏠','Simulation'],['👥','Multiplayer'],['🎲','Casual']];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('frost-'+k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem('frost-'+k,JSON.stringify(v))}catch{}};
@@ -158,17 +155,18 @@ document.addEventListener('submit',e=>{e.preventDefault();q=$('#hs').value;cat='
 function play(name){
  const g=byName([name])[0];if(!g)return;
  recent=[name,...recent.filter(n=>n!==name)];save('recent',recent);
- window.open(g[6],'_blank','noopener');render();
+ $('iframe').srcdoc='<!doctype html>'+g[6];$('dialog').showModal();
 }
+$('#close').onclick=()=>$('dialog').close();
+$('dialog').addEventListener('close',()=>{$('iframe').srcdoc='';render()});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 $('footer').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('');
 
 const cv=$('#snow'),cx=cv.getContext('2d');
 const flakes=[...Array(550)].map(()=>[Math.random(),Math.random(),.6+Math.random()*2.4]);
 const size=()=>{cv.width=innerWidth;cv.height=innerHeight};addEventListener('resize',size);size();
-(function fall(){if(set.snow){cx.clearRect(0,0,cv.width, cv.height);cx.fillStyle=set.light?'#83D8FF':'#fff';for(const f of flakes){if(set.anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const gust=1+.6*Math.sin(Date.now()/1400);f[0]=(f[0]+f[2]*gust/260)%1;f[1]=(f[1]+f[2]/420)%1}const x=f[0]*cv.width,y=f[1]*cv.height;cx.strokeStyle=cx.fillStyle;cx.lineWidth=f[2];cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-f[2]*5,y-f[2]*2);cx.stroke()}}requestAnimationFrame(fall)})();
+(function fall(){if(set.snow){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=set.light?'#83D8FF':'#fff';for(const f of flakes){if(set.anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const gust=1+.6*Math.sin(Date.now()/1400);f[0]=(f[0]+f[2]*gust/260)%1;f[1]=(f[1]+f[2]/420)%1}const x=f[0]*cv.width,y=f[1]*cv.height;cx.strokeStyle=cx.fillStyle;cx.lineWidth=f[2];cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-f[2]*5,y-f[2]*2);cx.stroke()}}requestAnimationFrame(fall)})();
 apply();render();
 </script>
 </body>
 </html>
-
