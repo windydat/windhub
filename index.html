@@ -83,8 +83,269 @@ Replace [insert game code] with a game's code, then change its name, icon and ca
 A slot stays hidden until you paste code in it. Copy a whole block to add more.
 Categories: Action, Adventure, Racing, Puzzle, Strategy, Simulation, Multiplayer, Casual -->
 
-<template data-name="Game 1" data-icon="🎮" data-category="Action">
-[insert game code]
+<template data-name="Snow Rider 3d" data-icon="🎮" data-category="Action">
+[<html><head>
+  <title>Snow Rider 3D - FreezeNova</title>
+ 
+ <link rel="canonical" href="https://unblocked-games.s3.amazonaws.com/snow-rider-3d.html">
+  
+  <style>
+html, body{
+    margin: 0;
+
+    padding: 0;
+
+    min-width: 100%;
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 100%;
+    height: 100%;
+    max-height: 100%;
+}
+
+body {
+	  overflow: hidden;
+	}
+	
+.game {
+    position: relative;
+    width: 100%;
+    height: 100%;
+	background-color: rgb(25, 31, 38);
+    background-image: url('/freezenova/assets/images/pre/loading.gif');
+    background-position: center;
+	background-repeat: no-repeat;
+}
+
+#gameFrame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+	pointer-events: none;
+}
+
+</style>
+
+
+<script type="text/javascript" async="">
+    //!function(e,t){a=e.createElement("script"),m=e.getElementsByTagName("script")[0],a.async=1,a.src=t,m.parentNode.insertBefore(a,m)}(document,"https://universal.wgplayer.com/tag/?lh="+window.location.hostname+"&wp="+window.location.pathname+"&ws="+window.location.search);
+</script>
+	
+<script src="/freezenova/assets/promo/promo.js" async=""></script>	
+
+
+<script>
+ 
+	window.nextU = "./index-gg.html";
+	window.gameName = "2025/unity2/snow-rider-3d";
+	console.log("gameName: " + window.gameName);
+	
+
+   
+     
+</script>
+
+<style></style><style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      #ad-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8); /* Dark overlay */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+
+      #ad-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5); /* Background dimming */
+        z-index: 1; /* Keep behind iframe */
+      }
+
+      #ad-container iframe {
+        width: 80%;
+        height: 80%;
+        border: none;
+        border-radius: 8px;
+        overflow: hidden;
+        z-index: 2; /* On top of the overlay */
+      }
+
+      #skip-button {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 20px;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: 2px solid white; /* Add a white border for the box effect */
+        border-radius: 5px;
+        cursor: pointer;
+        z-index: 3; /* On top of iframe */
+        text-align: center;
+        font-size: 16px;
+        font-weight: bold;
+      }
+	  
+	  #skip-button:hover {
+		background-color: white;
+		color: black;
+		transition: background-color 0.3s, color 0.3s;
+	}
+
+      .adhidden {
+        display: none;
+      }
+    </style></head>
+
+<body>
+
+	<div class="game" id="gameContainer">
+	
+         <iframe id="gameFrame" data-src="./index-gg.html" width="100%" height="100%" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameborder="0" scrolling="no" webkitallowfullscreen="true" mozallowfullscreen="true" msallowfullscreen="true" allowfullscreen="true" src="https://d11jzht7mj96rr.cloudfront.net/games/2025/unity2/snow-rider-3d/index-gg.html" style="pointer-events: auto;"></iframe>
+
+	</div>
+
+	<script>
+	
+		function getFullNextUrl() {
+			try {
+				if (typeof window.updateNextUrl === "function") {
+					const currentURL = window.location.href;
+					const lastSlashIndex = currentURL.lastIndexOf("/");
+					
+					if (lastSlashIndex !== -1) {
+						const directory = currentURL.substring(0, lastSlashIndex + 1);
+						const fullPath = directory + "./index-gg.html";
+						window.updateNextUrl(fullPath);
+					}
+				}
+			} catch (e) {
+				
+			}
+		}
+		
+		DelayFunc = function() {
+		
+			getFullNextUrl();
+			
+			let gameFrame = document.getElementById("gameFrame");
+			if (gameFrame)
+			{
+				if (!gameFrame.src)
+				{
+					if (typeof preroll === "undefined" || typeof window[preroll.config.loaderObjectName] !== "object")
+					{
+						console.log("WG loaderObjectName not found");
+					
+						if (typeof window.adManager !== "undefined")
+						{
+							try
+							{
+								if (window.adManager.currentAd == null)
+								{
+									window.adManager.refetchAd(() => {
+										console.log("Start game...");
+										
+										gameFrame.src = window.nextU || gameFrame.getAttribute("data-src");
+								
+										gameFrame.style.pointerEvents = 'auto';
+										document.removeEventListener("click", handleClick);
+									});
+								}
+							}
+							catch(err)
+							{
+								console.log("E... " + err);
+								
+								gameFrame.src = window.nextU || gameFrame.getAttribute("data-src");
+							
+								gameFrame.style.pointerEvents = 'auto';
+								document.removeEventListener("click", handleClick);
+							}
+						}
+						else
+						{
+							console.log("fn manager not found");
+						
+							gameFrame.src = window.nextU || gameFrame.getAttribute("data-src");
+						
+							gameFrame.style.pointerEvents = 'auto';
+							document.removeEventListener("click", handleClick);
+						}
+					}
+					else
+					{
+						console.log("WG found");
+					}
+				}
+				else
+				{
+					gameFrame.style.pointerEvents = 'auto';
+					document.removeEventListener("click", handleClick);
+				}
+			}
+		
+		}
+		
+		function handleClick() {
+			console.log("handleClick");
+			DelayFunc();
+		}
+		
+		function prerollFinished() {
+		
+			console.log("prerollFinished");
+		
+			let gameFrame = document.getElementById("gameFrame");
+			if (gameFrame)
+			{
+				if (!gameFrame.src)
+				{
+					console.log("prerollFinished src");
+						
+					gameFrame.src = window.nextU || gameFrame.getAttribute("data-src");
+						
+					gameFrame.style.pointerEvents = 'auto';
+					document.removeEventListener("click", handleClick);
+				}
+				else
+				{
+					gameFrame.style.pointerEvents = 'auto';
+					document.removeEventListener("click", handleClick);
+				}
+			}
+			
+		}
+		
+		window.onload = function() {
+			console.log("window.onload");
+			document.addEventListener("click", handleClick);
+			
+			setTimeout(DelayFunc, 3000);
+		}
+	
+	</script>
+
+
+
+</body></html>]
 </template>
 
 <template data-name="Game 2" data-icon="🏎️" data-category="Racing">
